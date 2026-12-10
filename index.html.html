@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarketPulse — Live Stocks & Crypto</title>
+<style>
+:root{--bg:#090d14;--panel:#111925;--panel2:#172231;--line:#253447;--text:#edf3fb;--muted:#8da0b6;--green:#20d6a0;--red:#ff647c;--blue:#6ea8ff;--gold:#f3c969}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,Arial,sans-serif}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:1px solid var(--line);background:#0c131e;position:sticky;top:0;z-index:5}
+.brand{font-size:21px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--green)}.nav{display:flex;gap:8px;align-items:center}.nav a{color:var(--muted);text-decoration:none;padding:9px 12px;border-radius:8px}.nav a:hover,.nav a.active{background:#1a2a3b;color:white}
+.live{display:flex;gap:7px;align-items:center;color:var(--green);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+main{max-width:1500px;margin:auto;padding:22px}.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.heading h1{font-size:25px;margin:0 0 5px}.muted{color:var(--muted)}.sub{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0}.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.symbol{font-size:12px;font-weight:800;color:var(--text)}.metric{font-size:23px;font-weight:750;margin:12px 0 6px;letter-spacing:-.5px}.positive{color:var(--green)}.negative{color:var(--red)}.change{font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-bottom:16px}.panel-head{padding:15px 17px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.panel-head h2{font-size:14px;margin:0}.tabs{display:flex;gap:5px}.tabs button,.time button{background:transparent;color:var(--muted);border:1px solid transparent;padding:7px 10px;border-radius:7px;cursor:pointer;font-size:12px}.tabs button.active,.time button.active{background:#24364b;color:white;border-color:#344c68}.chartbox{height:500px}.tradingview-widget-container{height:100%;width:100%}.tradingview-widget-container iframe{width:100%!important}
+.side-list{padding:5px 15px}.asset{display:grid;grid-template-columns:34px 1fr auto;gap:9px;align-items:center;padding:13px 0;border-bottom:1px solid #202d3d;cursor:pointer}.asset:last-child{border:0}.coin{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#233449;font-weight:800}.asset strong{display:block;font-size:12px}.asset small{color:var(--muted);font-size:11px}.price{text-align:right;font-size:12px;font-weight:700}.price small{display:block;margin-top:4px}.market-widget{height:390px}.ticker{height:48px;overflow:hidden;border-bottom:1px solid var(--line);background:#0d1520}
+footer{padding:22px;text-align:center;color:var(--muted);font-size:11px;line-height:1.7}
+.note{padding:13px 15px;color:var(--muted);font-size:11px;line-height:1.6;border-top:1px solid var(--line)}
+select{background:#172231;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:8px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.chartbox{height:430px}}
+@media(max-width:600px){header{padding:0 13px}.nav{display:none}main{padding:13px}.grid{gap:8px}.card{padding:12px}.metric{font-size:19px}.heading h1{font-size:21px}.chartbox{height:380px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Market<span>Pulse</span></div>
+  <nav class="nav"><a class="active" href="#overview">Overview</a><a href="#chart">Chart</a><a href="#watchlist">Watchlist</a></nav>
+  <div class="live"><span class="dot"></span> LIVE MARKET</div>
+</header>
+<div class="ticker">
+  <div class="tradingview-widget-container">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {"symbols":[{"proName":"NASDAQ:AAPL","title":"Apple"},{"proName":"NASDAQ:NVDA","title":"NVIDIA"},{"proName":"NASDAQ:TSLA","title":"Tesla"},{"proName":"BINANCE:BTCUSDT","title":"Bitcoin"},{"proName":"BINANCE:ETHUSDT","title":"Ethereum"},{"proName":"BINANCE:SOLUSDT","title":"Solana"},{"proName":"NASDAQ:MSFT","title":"Microsoft"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"dark","locale":"id"}
+    </script>
+  </div>
+</div>
+<main id="overview">
+  <div class="heading">
+    <div><h1>Market Overview</h1><div class="sub">Pantau pasar saham dan aset kripto dalam satu dashboard.</div></div>
+    <div class="sub" id="clock">Memuat waktu…</div>
+  </div>
+  <section class="grid">
+    <div class="card"><div class="metric-top">Bitcoin <span class="symbol">BTC / USD</span></div><div class="metric" id="btcPrice">Memuat…</div><div class="change" id="btcChange">Menghubungkan ke market data</div></div>
+    <div class="card"><div class="metric-top">Ethereum <span class="symbol">ETH / USD</span></div><div class="metric" id="ethPrice">Memuat…</div><div class="change" id="ethChange">Menghubungkan ke market data</div></div>
+    <div class="card"><div class="metric-top">BNB <span class="symbol">BNB / USD</span></div><div class="metric" id="bnbPrice">Memuat…</div><div class="change" id="bnbChange">Menghubungkan ke market data</div></div>
+    <div class="card"><div class="metric-top">Solana <span class="symbol">SOL / USD</span></div><div class="metric" id="solPrice">Memuat…</div><div class="change" id="solChange">Menghubungkan ke market data</div></div>
+  </section>
+  <div class="layout">
+    <section>
+      <div class="panel" id="chart">
+        <div class="panel-head"><h2>Advanced Chart</h2>
+          <select id="symbolSelect">
+            <optgroup label="Kripto">
+              <option value="BINANCE:BTCUSDT">Bitcoin / USDT</option><option value="BINANCE:ETHUSDT">Ethereum / USDT</option><option value="BINANCE:BNBUSDT">BNB / USDT</option><option value="BINANCE:SOLUSDT">Solana / USDT</option><option value="BINANCE:XRPUSDT">XRP / USDT</option><option value="BINANCE:ADAUSDT">Cardano / USDT</option>
+            </optgroup>
+            <optgroup label="Saham Amerika">
+              <option value="NASDAQ:AAPL">Apple</option><option value="NASDAQ:NVDA">NVIDIA</option><option value="NASDAQ:TSLA">Tesla</option><option value="NASDAQ:MSFT">Microsoft</option><option value="NASDAQ:GOOGL">Alphabet</option><option value="NASDAQ:AMZN">Amazon</option><option value="NYSE:BRK.B">Berkshire Hathaway</option>
+            </optgroup>
+            <optgroup label="Indeks">
+              <option value="SP:SPX">S&P 500</option><option value="NASDAQ:NDX">Nasdaq 100</option><option value="TVC:DJI">Dow Jones</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="chartbox" id="chartMount"></div>
+        <div class="note">Grafik disediakan oleh TradingView. Harga saham dapat tertunda bergantung pada bursa dan paket data. Ini adalah alat pemantauan, bukan rekomendasi transaksi.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Market Summary</h2><span class="sub">Global market</span></div>
+        <div class="market-widget">
+          <div class="tradingview-widget-container" style="height:100%;width:100%">
+            <div class="tradingview-widget-container__widget"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+            {"colorTheme":"dark","dateRange":"12M","showChart":true,"locale":"id","width":"100%","height":"100%","isTransparent":true,"showSymbolLogo":true,"showFloatingTooltip":false,"tabs":[{"title":"Indeks","symbols":[{"s":"FOREXCOM:SPXUSD","d":"S&P 500"},{"s":"NASDAQ:NDX","d":"Nasdaq 100"},{"s":"DJ:DJI","d":"Dow Jones"}]},{"title":"Saham","symbols":[{"s":"NASDAQ:AAPL","d":"Apple"},{"s":"NASDAQ:NVDA","d":"NVIDIA"},{"s":"NASDAQ:MSFT","d":"Microsoft"},{"s":"NASDAQ:TSLA","d":"Tesla"}]},{"title":"Kripto","symbols":[{"s":"BINANCE:BTCUSDT","d":"Bitcoin"},{"s":"BINANCE:ETHUSDT","d":"Ethereum"},{"s":"BINANCE:SOLUSDT","d":"Solana"}]}],"plotLineColorGrowing":"#20d6a0","plotLineColorFalling":"#ff647c","belowLineFillColorGrowing":"rgba(32,214,160,0.12)","belowLineFillColorFalling":"rgba(255,100,124,0.12)","gridLineColor":"#253447"}
+            </script>
+          </div>
+        </div>
+      </div>
+    </section>
+    <aside id="watchlist">
+      <div class="panel">
+        <div class="panel-head"><h2>Crypto Watchlist</h2><span class="sub">24h</span></div>
+        <div class="side-list" id="cryptoList">
+          <div class="asset"><div class="coin">₿</div><div><strong>Bitcoin</strong><small>BTC / USDT</small></div><div class="price">Memuat…</div></div>
+          <div class="asset"><div class="coin">Ξ</div><div><strong>Ethereum</strong><small>ETH / USDT</small></div><div class="price">Memuat…</div></div>
+        </div>
+        <div class="note">Harga kripto diambil dari Binance public market stream dan diperbarui otomatis.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Stock Watchlist</h2><span class="sub">TradingView</span></div>
+        <div class="tradingview-widget-container" style="height:430px;width:100%">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
+          {"width":"100%","height":"430","symbols":[{"name":"NASDAQ:AAPL","displayName":"Apple"},{"name":"NASDAQ:NVDA","displayName":"NVIDIA"},{"name":"NASDAQ:MSFT","displayName":"Microsoft"},{"name":"NASDAQ:TSLA","displayName":"Tesla"},{"name":"NASDAQ:AMZN","displayName":"Amazon"},{"name":"NASDAQ:GOOGL","displayName":"Alphabet"}],"showSymbolLogo":true,"colorTheme":"dark","isTransparent":true,"locale":"id"}
+          </script>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer>MarketPulse • Data pasar dapat berubah dan memiliki keterlambatan sesuai penyedia data. Bukan nasihat keuangan.</footer>
+<script>
+const symbols=["btcusdt","ethusdt","bnbusdt","solusdt","xrpusdt","adausdt","dogeusdt","avaxusdt"];
+const names={BTCUSDT:["Bitcoin","₿"],ETHUSDT:["Ethereum","Ξ"],BNBUSDT:["BNB","◆"],SOLUSDT:["Solana","◎"],XRPUSDT:["XRP","✕"],ADAUSDT:["Cardano","₳"],DOGEUSDT:["Dogecoin","Ð"],AVAXUSDT:["Avalanche","▲"]};
+const latest={};
+function money(n){return Number(n).toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:n<1?5:2})}
+function showCard(id,price,change){
+ document.getElementById(id+"Price").textContent=money(price);
+ const el=document.getElementById(id+"Change");el.textContent=(change>=0?"▲ +":"▼ ")+change.toFixed(2)+"% (24j)";
+ el.className="change "+(change>=0?"positive":"negative");
+}
+function renderList(){
+ const box=document.getElementById("cryptoList");
+ box.innerHTML="";
+ symbols.forEach(s=>{
+  const k=s.toUpperCase(),v=latest[k];if(!v)return;
+  const [name,icon]=names[k]||[k,"●"];
+  const item=document.createElement("div");item.className="asset";
+  item.innerHTML=`<div class="coin">${icon}</div><div><strong>${name}</strong><small>${k.replace("USDT"," / USDT")}</small></div><div class="price">${money(v.price)}<small class="${v.change>=0?"positive":"negative"}">${v.change>=0?"+":""}${v.change.toFixed(2)}%</small></div>`;
+  box.appendChild(item);
+ });
+}
+function connect(){
+ const url="wss://stream.binance.com:9443/stream?streams="+symbols.map(s=>s+"@ticker").join("/");
+ const ws=new WebSocket(url);
+ ws.onmessage=e=>{
+  const msg=JSON.parse(e.data).data,k=msg.s;
+  latest[k]={price:Number(msg.c),change:Number(msg.P)};
+  if(k==="BTCUSDT")showCard("btc",latest[k].price,latest[k].change);
+  if(k==="ETHUSDT")showCard("eth",latest[k].price,latest[k].change);
+  if(k==="BNBUSDT")showCard("bnb",latest[k].price,latest[k].change);
+  if(k==="SOLUSDT")showCard("sol",latest[k].price,latest[k].change);
+  renderList();
+ };
+ ws.onopen=()=>document.querySelector(".live").innerHTML='<span class="dot"></span> LIVE MARKET';
+ ws.onerror=()=>document.querySelector(".live").textContent="STREAM ERROR";
+ ws.onclose=()=>{document.querySelector(".live").textContent="RECONNECTING…";setTimeout(connect,4000)};
+}
+connect();
+function mountChart(symbol){
+ const mount=document.getElementById("chartMount");
+ mount.innerHTML=`<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"${symbol}","interval":"D","timezone":"Asia/Jakarta","theme":"dark","style":"1","locale":"id","allow_symbol_change":true,"calendar":false,"support_host":"https://www.tradingview.com"}</`+`script></div>`;
+}
+document.getElementById("symbolSelect").addEventListener("change",e=>mountChart(e.target.value));
+mountChart("BINANCE:BTCUSDT");
+function clock(){document.getElementById("clock").textContent=new Date().toLocaleString("id-ID",{dateStyle:"full",timeStyle:"medium",timeZone:"Asia/Jakarta"})}
+clock();setInterval(clock,1000);
+</script>
+</body>
+</html>
